@@ -78,3 +78,31 @@ class Solution:
                     stack.append((node.right, bit_mask_val))
 
         return counter
+
+    def solution_with_counter(self, root: TreeNode | None) -> int:
+        pseudo_palindromic_paths_counter = 0
+
+        def dfs(node, visited):
+            if not node:
+                return 
+
+            nonlocal pseudo_palindromic_paths_counter
+
+            if node.val in visited:
+                visited.remove(node.val)
+            else:
+                visited.add(node.val)
+
+            if not node.left and node.right and len(visited) <= 1:
+                pseudo_palindromic_paths_counter += 1
+
+            if node.left:
+                dfs(node.left, visited.copy())
+            if node.right:
+                dfs(node.right, visited.copy())
+
+            return node   
+
+        dfs(root, set())
+
+        return pseudo_palindromic_paths_counter
